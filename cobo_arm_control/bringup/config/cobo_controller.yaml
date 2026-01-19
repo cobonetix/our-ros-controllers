@@ -1,0 +1,81 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 5  # Hz
+
+  
+    cobo_controller:
+      type: cobo_arm_control/RobotController 
+   
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+
+    gpio_controller:
+      type: gpio_controllers/GpioCommandController
+
+
+gpio_controller:
+  ros__parameters:
+    gpios:
+      - tower
+      - left_arm
+      - right_arm
+    command_interfaces:
+      tower:
+        - interfaces:
+          - c_pump_on
+          - c_auto_mode
+          - c_valve_open
+
+      right_arm:
+        - interfaces:
+          - c_servo
+          - c_vacuum_on
+          - c_attach_mode
+
+      left_arm:  
+        - interfaces:
+          - c_door_position
+
+
+    state_interfaces:
+      tower:
+        - interfaces:
+          - s_pump_on
+          - s_auto_mode
+          - s_valve_open
+          - s_pressure_level
+
+      right_arm:
+        - interfaces:
+          - s_servo
+          - s_vacuum_on
+          - s_attach_mode
+          - s_vacuum_level
+          - s_attach_status
+
+      left_arm:  
+        - interfaces:
+          - s_door_position
+
+  
+cobo_controller:
+  ros__parameters:
+
+    joints:
+      - right_T_J_S0_T_TO_U_SL
+      - right_A_J_S1_U_SL_TO_A_L0
+      - right_A_J_S1_U_A_L0_TO_L1
+      - right_A_J_S1_U_A_L1_TO_L2_B1
+      - left_T_J_S0_T_TO_U_SL
+      - left_A_J_S1_U_SL_TO_A_L0
+      - left_A_J_S1_U_A_L0_TO_L1
+      - left_A_J_S1_U_A_L1_TO_L2_B1
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
